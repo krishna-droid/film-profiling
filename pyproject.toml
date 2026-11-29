@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "film-profiling"
+version = "0.1.0"
+description = "Standalone film transcription and metadata worker"
+requires-python = ">=3.11"
+dependencies = ["yt-dlp[default]>=2025.11.12", "requests>=2.32,<3", "python-dotenv>=1,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+film-profiling = "film_profiling.cli:main"
+film-profiling-smoke = "film_profiling.smoke:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
